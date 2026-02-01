@@ -1,13 +1,15 @@
 import { shardClient } from "./db/db";
+import crypto from 'crypto'
 
 const TOTAL_SHARDS = shardClient.length;
 
 function hashstring(str:string):number{
-    let hash=0;
-    for(let i=0;i<str.length;i++){
-        hash=(hash*31+str.charCodeAt(i)%TOTAL_SHARDS)
-    }
-    return hash
+    const hash= crypto.createHash('sha256').update(str).digest('hex');
+    const intHash=parseInt(hash,16);
+    console.log(intHash);
+    const dbId=intHash%4;
+    console.log(dbId);
+    return dbId
 }
 
 export function getShardClientByEmail(email:string) {

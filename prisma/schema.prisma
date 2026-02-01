@@ -19,5 +19,4 @@ model User {
   name  String?
   password String
 
-  @@index([email])
 }
